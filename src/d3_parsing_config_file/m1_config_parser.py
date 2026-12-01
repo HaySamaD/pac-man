@@ -33,6 +33,8 @@ class Parser:
         Args:
             config_path (str): Path to the configuration JSON file.
         """
+        # ----------------------- init params -----------------------
+        self.config_path: str = config_path
         # -----------------------------------------------------------
         self.config_txt: str = Helper().read_config_file(config_path)
         self.net_txt: str = self.skip_comments()
@@ -48,19 +50,18 @@ class Parser:
             Returns:
                 str: Cleaned configuration text without comment lines.
         """
-        # ---------------------------------------------
+        # -----------------------------------------------------
         lines: List[str] = self.config_txt.splitlines()
-        # ---------------------------------------------
-        res: List[str] = []
-        for line in lines:
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            res.append(line)
-        # ---------------------------------------------
+        # -----------------------------------------------------
+        res: List[str] = [
+                            line.strip()
+                            for line in lines
+                            if not line.strip().startswith("#")
+                         ]
+        # -----------------------------------------------------
         return "".join(res)
 
-    # =========================================================================
+    # ==========================================================================
     def str_to_dict(self) -> Dict[str, Any]:
         """
             Parses cleaned configuration text into a Python dictionary with
@@ -70,17 +71,39 @@ class Parser:
                 Dict[str, Any]: Configuration dictionary loaded from JSON or
                                                     default config on error.
         """
-        # ------------------------------------------------------------------
+        # ----------------------------------------------------------------------
         try:
             conf_dic: Dict[str, Any] = json.loads(self.net_txt)
         except json.decoder.JSONDecodeError:
             print(
-                f"{Color().RED}\n❌ JSON syntax: the syntax not conforme\n"
-                f"{Color().GREEN}switching to default config data ...\n"
-                f"{Color().WHITE}"
+                f"\n{Color().YELLOW}Warning: the config json file syntax not"
+                "conforme\n"
+                f"{Color().GREEN}switching to default config data --->\n"
+                f"{Color().WHITE}{DEFAULT_CONFIG}"
                  )
             conf_dic = DEFAULT_CONFIG
-        # ------------------------------------------------------------------
+        # --- because the .load(): load the objet but not guaranteed
+        #                                  if is it is a dict (maybe a list ---
+        if not isinstance(conf_dic, dict):
+            print(
+                f"\n{Color().YELLOW}Warning: the config is not a dictionary.\n"
+                f"{Color().GREEN}switching to default config data --->\n"
+                f"{Color().WHITE}{DEFAULT_CONFIG}"
+                 )
+            conf_dic = DEFAULT_CONFIG
+        # ----------------------------------------------------------------------
+        if (
+            conf_dic.get("highscore_filename", None)
+            == self.config_path.split("/")[-1]
+           ):
+            print(
+                f"\n{Color().YELLOW}Warning: the highscores filename has"
+                f" the the same of the config file name\n"
+                f"{Color().GREEN}switching to default highscore filename:\n"
+                f"{Color().WHITE}highscore_filename --> 'highscores.json'"
+                 )
+            conf_dic['highscore_filename'] = 'highscores.json'
+        # ----------------------------------------------------------------------
         return conf_dic
 
     # =========================================================================
@@ -92,14 +115,6 @@ class Parser:
             Returns:
                 Config: Validated Config object.
         """
-        # --- because the .load(): load the objet but not guaranteed
-        #                                  if is it is a dict (maybe a list ---
-        if not isinstance(self.conf_dic, dict):
-            print(
-                    f"\n{Color().YELLOW}the config is not a dictionary. \n"
-                    f"{Color().GREEN}default config is added{Color().WHITE}\n"
-                 )
-            self.conf_dic = DEFAULT_CONFIG
         # ---------------------------------------------------------------------
         config_obj: Config = Config.model_validate(self.conf_dic)
         # ---------------------------------------------------------------------

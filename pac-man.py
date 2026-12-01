@@ -5,17 +5,8 @@
     initialization, and launching the core game loop.
 """
 
-import sys
-
-from src.d2_classes import Config, GameState
-from src.d3_parsing_config_file import Parser
-from src.d4_parsing_highscores import HigherScore
-from src.d6_game_loop import GameLoop
-from src.d1_helpers import Color
-
 
 # ==============================================================================
-
 def main() -> None:
     """
         Validates command-line arguments, initializes parser, highscores, and
@@ -64,6 +55,13 @@ def main() -> None:
 # =============================================================================
 if __name__ == "__main__":
     try:
+        import sys
+
+        from src.d2_classes import Config, GameState
+        from src.d3_parsing_config_file import Parser
+        from src.d4_parsing_highscores import HigherScore
+        from src.d6_game_loop import GameLoop
+        from src.d1_helpers import Color
         main()
-    except (Exception, KeyboardInterrupt, ImportError) as e:
+    except (Exception, KeyboardInterrupt) as e:
         print(e)

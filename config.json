@@ -1,16 +1,16 @@
 {
   "highscore_filename": "highscores.json",
   "levels_data": [
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42},
-                    {"width": 20, "height": 20, "pacgum": 42}
+                    {"width": 14, "height": 10, "pacgum": 42},
+                    {"width": 18, "height": 11, "pacgum": 100},
+                    {"width": 21, "height": 13, "pacgum": 175},
+                    {"width": 25, "height": 14, "pacgum": 260},
+                    {"width": 28, "height": 15, "pacgum": 355},
+                    {"width": 32, "height": 17, "pacgum": 460},
+                    {"width": 35, "height": 18, "pacgum": 575},
+                    {"width": 39, "height": 19, "pacgum": 700},
+                    {"width": 42, "height": 21, "pacgum": 835},
+                    {"width": 46, "height": 22, "pacgum": 990}
                  ],
   "lives": 3,
   "points_per_pacgum": 10,

@@ -73,7 +73,7 @@ class HUD:
                             (x, y),
                             Rgb.WHITE,
                             Rgb.BLACK,
-                            False
+                            center_text=True
                          )
         # --------------------------------------------------------------
         return None

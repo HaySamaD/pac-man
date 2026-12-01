@@ -63,6 +63,12 @@ class Helper:
             with open(file_path, 'r') as f:
                 content: List[Dict] = json.load(f)
                 if not isinstance(content, list):
+                    print(
+                        f"\n{Color.YELLOW}Warning: the higherscore file not a "
+                        "list\n"
+                        f"{Color.GREEN}replace to default value ---> []"
+                        f"{Color().WHITE}"
+                         )
                     return []
                 return content
         except OSError:
@@ -74,8 +80,10 @@ class Helper:
             return []
         except json.JSONDecodeError:
             print(
-                    f"\n{Color().YELLOW}❌Error: {file_path}: wrong JSON syntax"
-                    f"\n{Color().GREEN}\nadd default value []{Color().WHITE}"
+                    f"\n{Color().YELLOW}Warning: {file_path}: wrong highscore "
+                    f"JSON syntax\n"
+                    f"{Color.GREEN}replace to default value ---> []"
+                    f"{Color().WHITE}"
                  )
             return []
         # ----------------------------------------------------------------------
