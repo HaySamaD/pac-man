@@ -77,7 +77,7 @@ class Parser:
         except json.decoder.JSONDecodeError:
             print(
                 f"\n{Color().YELLOW}Warning: the config json file syntax not"
-                "conforme\n"
+                " conforme\n"
                 f"{Color().GREEN}switching to default config data --->\n"
                 f"{Color().WHITE}{DEFAULT_CONFIG}"
                  )

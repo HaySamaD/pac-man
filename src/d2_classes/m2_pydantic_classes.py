@@ -217,15 +217,16 @@ class Config(BaseModel):
             dic['levels_data'] = DEFAULT_CONFIG['levels_data']
             levels_data = DEFAULT_CONFIG['levels_data']
         elif len(levels_data) < 10:
+            rest_levels: List[Dict[str, int]] = []
+            for _ in range(0, 10 - len(levels_data)):
+                rest_levels.append({"width": 42, "height": 22, "pacgum": 42})
+            levels_data.extend(rest_levels)
+            dic['levels_data'] = levels_data
             print(
                     f"\n{Color().YELLOW}'levels_data' less than 10.\n"
                     f"{Color().GREEN}add a default level data{Color().WHITE}\n"
+                    f"---> {rest_levels}"
                  )
-            for _ in range(0, 10 - len(levels_data)):
-                dic['levels_data'].append(
-                                    {"width": 42, "height": 22, "pacgum": 42}
-                                         )
-                levels_data = dic['levels_data']
         # ---------------------- handel lives List[Dict] ----------------------
         if lives is None:
             print(
@@ -238,10 +239,10 @@ class Config(BaseModel):
         if (
                 isinstance(lives, bool)
                 or not isinstance(lives, int)
-                or lives < 1
+                or lives < 3
            ):
             print(
-                    f"\n{Color().YELLOW}'lives' not a number or less than 1.\n"
+                    f"\n{Color().YELLOW}'lives' not a number or less than 3.\n"
                     f"{Color().GREEN}add a default level data{Color().WHITE}\n"
                     " -> lives: 3\n"
                  )

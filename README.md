@@ -71,7 +71,7 @@ The game reads a custom JSON configuration file passed as a command-line argumen
 
 3. `lives` (Integer):
    * **Description:** Number of lives the player starts with.
-   * **Accepted Values:** Integer $\ge 1$.
+   * **Accepted Values:** Integer $\ge 3$.
    * **Default:** `3`
 
 4. `points_per_pacgum` (Integer):
