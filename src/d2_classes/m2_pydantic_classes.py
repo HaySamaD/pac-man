@@ -7,7 +7,7 @@ from pydantic import BaseModel, model_validator
 
 from typing import List, Dict, Any
 
-from ..d1_helpers import Color
+from ..d1_helpers import Color, DEFAULT_CONFIG
 
 
 # =============== The subclass of the gameconfig class (bellow) ===============
@@ -200,16 +200,22 @@ class Config(BaseModel):
             dic['highscore_filename'] = "highscores.json"
             highscore_filename = dic['highscore_filename']
         # ------------------------ handel levels_data -------------------------
-        if not isinstance(levels_data, list):
+        if levels_data is None:
+            print(
+                    f"\n{Color().YELLOW}'levels_data' not exist.\n"
+                    f"{Color().GREEN}add a default level data:\n"
+                    f"{Color().WHITE}--> {DEFAULT_CONFIG['levels_data']}\n"
+                 )
+            levels_data = DEFAULT_CONFIG['levels_data']
+            dic['levels_data'] = DEFAULT_CONFIG['levels_data']
+        elif not isinstance(levels_data, list):
             print(
                     f"\n{Color().YELLOW}'levels_data' not a list.\n"
-                    f"{Color().GREEN}add a default level data{Color().WHITE}\n"
+                    f"{Color().GREEN}add a default level data\n"
+                    f"{Color().WHITE}---> {DEFAULT_CONFIG['levels_data']}"
                  )
-            dic['levels_data'] = [
-                                {"width": 42, "height": 22, "pacgum": 42}
-                                for _ in range(10)
-                                 ]
-            levels_data = dic['levels_data']
+            dic['levels_data'] = DEFAULT_CONFIG['levels_data']
+            levels_data = DEFAULT_CONFIG['levels_data']
         elif len(levels_data) < 10:
             print(
                     f"\n{Color().YELLOW}'levels_data' less than 10.\n"
