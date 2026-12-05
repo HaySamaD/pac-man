@@ -69,9 +69,9 @@ class GameLoop:
         # ------------------------- init font --------------------------
         self.title_font = pygame.font.Font(None, 135)
         self.content_font = pygame.font.Font(None, 35)
-        # ----------- load the instructions image ------------
+        # --------------- load the instructions image ----------------
         self.image = pygame.image.load(
-                                "assets/instructions/instructions.jpeg"
+                                "assets/instructions/instructions.png"
                                       )
         # --------------------- the printer object ---------------------
         self.p: Printer = Printer(

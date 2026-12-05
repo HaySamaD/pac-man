@@ -92,20 +92,22 @@ class Helper:
     def try_load_assets(self) -> None:
         # ----------------------------------------------------------------------
         assets: Tuple = (
+                    "assets/ghost/blinky/ghost_blinky_down_f1.png",
                     "assets/ghost/blinky/ghost_blinky_left_f0.png",
                     "assets/ghost/blinky/ghost_blinky_left_f1.png",
                     "assets/ghost/blinky/ghost_blinky_right_f0.png",
                     "assets/ghost/blinky/ghost_blinky_right_f1.png",
                     "assets/ghost/blinky/ghost_blinky_up_f0.png",
                     "assets/ghost/blinky/ghost_blinky_up_f1.png",
+                    "assets/ghost/blinky/ghost_blinky_down_f0.png",
                     "assets/ghost/clyde/ghost_clyde_down_f0.png",
-                    "assets/ghost/clyde/ghost_clyde_down_f1.png",
                     "assets/ghost/clyde/ghost_clyde_left_f0.png",
                     "assets/ghost/clyde/ghost_clyde_left_f1.png",
                     "assets/ghost/clyde/ghost_clyde_right_f0.png",
                     "assets/ghost/clyde/ghost_clyde_right_f1.png",
                     "assets/ghost/clyde/ghost_clyde_up_f0.png",
                     "assets/ghost/clyde/ghost_clyde_up_f1.png",
+                    "assets/ghost/clyde/ghost_clyde_down_f1.png",
                     "assets/ghost/dead_eyes/ghost_dead_eyes.png",
                     "assets/ghost/frightened/ghost_frightened_blue_f0.png",
                     "assets/ghost/frightened/ghost_frightened_blue_f1.png",
@@ -127,6 +129,7 @@ class Helper:
                     "assets/ghost/pinky/ghost_pinky_right_f1.png",
                     "assets/ghost/pinky/ghost_pinky_up_f0.png",
                     "assets/ghost/pinky/ghost_pinky_up_f1.png",
+                    "assets/instructions/instructions.png",
                     "assets/pacgum's/pacgum.png",
                     "assets/pacgum's/super_pacgum.png",
                     "assets/pacman/pacman_down_closed.png",
@@ -140,8 +143,7 @@ class Helper:
                     "assets/pacman/pacman_right_open.png",
                     "assets/pacman/pacman_up_closed.png",
                     "assets/pacman/pacman_up_half.png",
-                    "assets/pacman/pacman_up_open.png",
-                    "assets/instructions/instructions.jpeg"
+                    "assets/pacman/pacman_up_open.png"
                         )
         # ----------------------------------------------------------------------
         for i in assets:
