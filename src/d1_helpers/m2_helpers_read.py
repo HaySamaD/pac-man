@@ -6,7 +6,7 @@
 
 from .m1_colors_RGB import Color
 
-from typing import Any, List, Dict
+from typing import Any, List, Dict, Tuple
 
 import json
 
@@ -86,4 +86,65 @@ class Helper:
                     f"{Color().WHITE}"
                  )
             return []
+        # ----------------------------------------------------------------------
+
+    # ==========================================================================
+    def try_load_assets(self) -> None:
+        # ----------------------------------------------------------------------
+        assets: Tuple = (
+                    "assets/ghost/blinky/ghost_blinky_left_f0.png",
+                    "assets/ghost/blinky/ghost_blinky_left_f1.png",
+                    "assets/ghost/blinky/ghost_blinky_right_f0.png",
+                    "assets/ghost/blinky/ghost_blinky_right_f1.png",
+                    "assets/ghost/blinky/ghost_blinky_up_f0.png",
+                    "assets/ghost/blinky/ghost_blinky_up_f1.png",
+                    "assets/ghost/clyde/ghost_clyde_down_f0.png",
+                    "assets/ghost/clyde/ghost_clyde_down_f1.png",
+                    "assets/ghost/clyde/ghost_clyde_left_f0.png",
+                    "assets/ghost/clyde/ghost_clyde_left_f1.png",
+                    "assets/ghost/clyde/ghost_clyde_right_f0.png",
+                    "assets/ghost/clyde/ghost_clyde_right_f1.png",
+                    "assets/ghost/clyde/ghost_clyde_up_f0.png",
+                    "assets/ghost/clyde/ghost_clyde_up_f1.png",
+                    "assets/ghost/dead_eyes/ghost_dead_eyes.png",
+                    "assets/ghost/frightened/ghost_frightened_blue_f0.png",
+                    "assets/ghost/frightened/ghost_frightened_blue_f1.png",
+                    "assets/ghost/frightened/ghost_frightened_white_f0.png",
+                    "assets/ghost/frightened/ghost_frightened_white_f1.png",
+                    "assets/ghost/inky/ghost_inky_down_f0.png",
+                    "assets/ghost/inky/ghost_inky_down_f1.png",
+                    "assets/ghost/inky/ghost_inky_left_f0.png",
+                    "assets/ghost/inky/ghost_inky_left_f1.png",
+                    "assets/ghost/inky/ghost_inky_right_f0.png",
+                    "assets/ghost/inky/ghost_inky_right_f1.png",
+                    "assets/ghost/inky/ghost_inky_up_f0.png",
+                    "assets/ghost/inky/ghost_inky_up_f1.png",
+                    "assets/ghost/pinky/ghost_pinky_down_f0.png",
+                    "assets/ghost/pinky/ghost_pinky_down_f1.png",
+                    "assets/ghost/pinky/ghost_pinky_left_f0.png",
+                    "assets/ghost/pinky/ghost_pinky_left_f1.png",
+                    "assets/ghost/pinky/ghost_pinky_right_f0.png",
+                    "assets/ghost/pinky/ghost_pinky_right_f1.png",
+                    "assets/ghost/pinky/ghost_pinky_up_f0.png",
+                    "assets/ghost/pinky/ghost_pinky_up_f1.png",
+                    "assets/pacgum's/pacgum.png",
+                    "assets/pacgum's/super_pacgum.png",
+                    "assets/pacman/pacman_down_closed.png",
+                    "assets/pacman/pacman_down_half.png",
+                    "assets/pacman/pacman_down_open.png",
+                    "assets/pacman/pacman_left_closed.png",
+                    "assets/pacman/pacman_left_half.png",
+                    "assets/pacman/pacman_left_open.png",
+                    "assets/pacman/pacman_right_closed.png",
+                    "assets/pacman/pacman_right_half.png",
+                    "assets/pacman/pacman_right_open.png",
+                    "assets/pacman/pacman_up_closed.png",
+                    "assets/pacman/pacman_up_half.png",
+                    "assets/pacman/pacman_up_open.png",
+                    "assets/instructions/instructions.jpeg"
+                        )
+        # ----------------------------------------------------------------------
+        for i in assets:
+            with open(i, "r") as _:
+                pass
         # ----------------------------------------------------------------------

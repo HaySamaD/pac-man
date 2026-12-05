@@ -12,7 +12,7 @@ from .m4_play_events import PlayEvent
 from .m5_pause_events import PauseEvent
 from .m6_win_loss_events import WinLossEvent
 
-from ..d1_helpers import Rgb
+from ..d1_helpers import Rgb, Helper
 from ..d2_classes import Config, GameState
 from ..d4_parsing_highscores import HigherScore
 from ..d5_display import (
@@ -61,6 +61,7 @@ class GameLoop:
         self.game_state: GameState = game_state
         self.nbr_levels = nbr_levels
         self.width, self.height = resolution
+        Helper().try_load_assets()
         # ------------------------ init pygame -------------------------
         pygame.init()
         self.screen = pygame.display.set_mode((self.width, self.height))
