@@ -145,7 +145,9 @@ class GameLoop:
         gameplay_page: Gameplay = Gameplay(
                                             self.screen,
                                             self.config,
-                                            self.game_state
+                                            self.game_state,
+                                            self.width,
+                                            self.height,
                                           )
         # ----------------- the events objects for each page ------------------
         menu_event_obj: MenuEvent = MenuEvent(main_page, self.game_state)
