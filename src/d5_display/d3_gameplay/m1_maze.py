@@ -91,7 +91,8 @@ class Maze:
         ):
             return False
         dx, dy = Direction.VECTORS[direction]
-        return not self.is_wall(x + dx, y + dy) # check if target cell safe
+        # return if target cell not (out maze or block)
+        return not self.is_wall(x + dx, y + dy)
 
     def consume_pacgum(self, x: int, y: int) -> Optional[int]:
         """Remove and return pacgum type at (x, y), or None if empty."""

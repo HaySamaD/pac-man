@@ -36,7 +36,12 @@ class Gameplay:
         self.cheat_on: bool = False
         self.invincible: bool = False
 
-        self.renderer: Renderer = Renderer(screen, self.tile_size, width, height)
+        self.renderer: Renderer = Renderer(
+                                            screen,
+                                            self.tile_size,
+                                            width,
+                                            height,
+                                            )
         self.player: Player = Player(
             0, 0, self.config, self.tile_size, self.speed
         )
