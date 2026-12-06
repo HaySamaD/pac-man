@@ -7,9 +7,9 @@ import pygame
 
 from ...d1_helpers import Rgb
 from ...d2_classes import Direction, TileType
-from .entities import Player
-from .ghost import Ghost
-from .maze import CARDINAL, Maze
+from .m2_entities import Player
+from .m3_ghost import Ghost
+from .m1_maze import CARDINAL, Maze
 
 
 class Renderer:

@@ -147,6 +147,12 @@ class Helper:
                         )
         # ----------------------------------------------------------------------
         for i in assets:
-            with open(i, "r") as _:
-                pass
+            try:
+                with open(i, "rb") as _:
+                    pass
+            except (FileNotFoundError, PermissionError):
+                raise Exception(
+                    f"{Color.RED}Error: '{i}' not exist or "
+                    f"access denied"
+                )
         # ----------------------------------------------------------------------

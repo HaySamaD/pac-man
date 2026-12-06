@@ -1,5 +1,5 @@
 """Export unified Gameplay class for integration with GameLoop."""
 
-from .gameplay import Gameplay
+from .m5_gameplay import Gameplay
 
 __all__ = ["Gameplay"]

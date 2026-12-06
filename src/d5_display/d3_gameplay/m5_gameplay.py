@@ -7,10 +7,10 @@ import pygame
 from pygame.event import Event
 
 from ...d2_classes import Config, GameState, TileType
-from .entities import Player
-from .ghost import Ghost
-from .maze import Maze
-from .renderer import Renderer
+from .m2_entities import Player
+from .m3_ghost import Ghost
+from .m1_maze import Maze
+from .m4_renderer import Renderer
 
 GHOST_NAMES: Tuple[str, ...] = ("blinky", "pinky", "inky", "clyde")
 

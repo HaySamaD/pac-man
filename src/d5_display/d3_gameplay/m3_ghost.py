@@ -3,8 +3,8 @@
 from typing import Dict, List, Set, Tuple
 
 from ...d2_classes import Direction
-from .entities import Mover
-from .maze import CARDINAL, Maze
+from .m2_entities import Mover
+from .m1_maze import CARDINAL, Maze
 
 
 class Ghost(Mover):

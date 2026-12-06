@@ -5,7 +5,7 @@ from typing import Dict, Optional, Tuple
 import pygame
 
 from ...d2_classes import Config, Direction, GameState, TileType
-from .maze import Maze
+from .m1_maze import Maze
 
 
 class Mover:
