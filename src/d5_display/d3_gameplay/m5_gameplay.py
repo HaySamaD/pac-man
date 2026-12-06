@@ -12,7 +12,7 @@ from .m3_ghost import Ghost
 from .m1_maze import Maze
 from .m4_renderer import Renderer
 
-GHOST_NAMES: Tuple[str, ...] = ("blinky", "pinky", "inky", "clyde")
+GHOST_NAMES: Tuple = ("blinky", "pinky", "inky", "clyde")
 
 
 class Gameplay:

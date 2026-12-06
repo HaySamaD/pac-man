@@ -56,7 +56,8 @@ class Maze:
     def _place_pacgums(self, max_pacgums: int, seed: int) -> None:
         """Place regular pacgums in corridors and super-pacgums in corners."""
         corner_set: Set[Tuple[int, int]] = set(self.ghost_spawns)
-        excluded: Set[Tuple[int, int]] = corner_set | {self.player_spawn}
+        excluded: Set[Tuple[int, int]] = corner_set.copy()
+        excluded.add(self.player_spawn)
         paths: List[Tuple[int, int]] = [
             (x, y)
             for y in range(self.height)
@@ -65,33 +66,32 @@ class Maze:
         ]
 
         rng = random.Random(seed)
-        count: int = min(max_pacgums, len(paths))
+        count: int = max_pacgums - 1
         for pos in rng.sample(paths, count):
             self.pacgums[pos] = TileType.PACGUM
 
         for pos in corner_set:
-            if not self.is_wall(pos[0], pos[1]) and pos != self.player_spawn:
-                self.pacgums[pos] = TileType.SUPER_PACGUM
+            self.pacgums[pos] = TileType.SUPER_PACGUM
 
-    def is_in_bounds(self, x: int, y: int) -> bool:
-        """Return True if (x, y) is inside maze boundaries."""
+    def is_in_maze(self, x: int, y: int) -> bool:
+        """Return True if (x, y) is inside maze."""
         return 0 <= x < self.width and 0 <= y < self.height
 
     def is_wall(self, x: int, y: int) -> bool:
-        """Return True if (x, y) is out of bounds or a solid wall block."""
-        return not self.is_in_bounds(x, y) or self.walls[y][x] == 15
+        """Return True if (x, y) is out of maze or a solid wall block."""
+        return not self.is_in_maze(x, y) or self.walls[y][x] == 15
 
     def can_move(self, x: int, y: int, direction: str) -> bool:
         """Return True if movement from (x, y) in direction is open."""
         if direction == Direction.NONE:
             return True
         if (
-            not self.is_in_bounds(x, y)
+            not self.is_in_maze(x, y)
             or self.walls[y][x] & Direction.WALL_BITS[direction]
         ):
             return False
         dx, dy = Direction.VECTORS[direction]
-        return not self.is_wall(x + dx, y + dy)
+        return not self.is_wall(x + dx, y + dy) # check if target cell safe
 
     def consume_pacgum(self, x: int, y: int) -> Optional[int]:
         """Remove and return pacgum type at (x, y), or None if empty."""
@@ -111,7 +111,7 @@ class Maze:
             for d in CARDINAL:
                 dx, dy = Direction.VECTORS[d]
                 nx, ny = cx + dx, cy + dy
-                if self.is_in_bounds(nx, ny) and (nx, ny) not in visited:
+                if self.is_in_maze(nx, ny) and (nx, ny) not in visited:
                     visited.add((nx, ny))
                     queue.append((nx, ny))
         return sx, sy
@@ -131,7 +131,7 @@ class Maze:
                 dx, dy = Direction.VECTORS[d]
                 nx, ny = cx + dx, cy + dy
                 if (
-                    self.is_in_bounds(nx, ny)
+                    self.is_in_maze(nx, ny)
                     and (nx, ny) not in dist
                     and self.can_move(nx, ny, Direction.OPPOSITES[d])
                 ):

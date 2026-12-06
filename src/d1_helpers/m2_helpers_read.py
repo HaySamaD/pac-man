@@ -153,6 +153,6 @@ class Helper:
             except (FileNotFoundError, PermissionError):
                 raise Exception(
                     f"{Color.RED}Error: '{i}' not exist or "
-                    f"access denied"
+                    f"access denied{Color.WHITE}"
                 )
         # ----------------------------------------------------------------------

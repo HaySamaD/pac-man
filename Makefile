@@ -3,7 +3,7 @@ install:
 	python3 -m pip install dependensices/mazegenerator-2.1.0-py3-none-any.whl
 
 run:
-	python3 pac-man.py config.json
+	@python3 pac-man.py config.json
 
 lint:
 	flake8 .
