@@ -163,14 +163,15 @@ We use a JSON file because it is simple, easy to read, built into Python (`json`
 
 ## Maze Generation
 
-We use the external mazegenerator package without changing its code.
+We use the external `mazegenerator` package without changing its code.
 
 ### How It Works:
-- `MazeBoard` creates the maze with `perfect=False` so paths have loops.
-- Level 1 uses the seed from `config.json`; other levels use random seeds.
-- Wall codes (`1`: up, `2`: right, `4`: down, `8`: left) build the grid, and `15` is a solid wall block ("42" center).
-- `can_move` method stops entities (pacman or ghost) from walking through walls.
-- Pac-Man starts near the center, super-pacgums are in the 4 corners, and pacgums are in open paths.
+- `Maze` (`m1_maze.py`) generates the maze with `perfect=False` so corridors contain loops.
+- Level 1 uses the `seed` from `config.json` for both wall generation and deterministic pacgum placement (`random.Random(seed)`); subsequent levels use random seeds.
+- Wall bitmasks (`1`: up, `2`: right, `4`: down, `8`: left) are stored in `walls`, where `15` represents a solid wall block (used for the "42" center pattern).
+- Collectibles are stored in a `pacgums` dictionary (`{(x, y): TileType}`) rather than a duplicate 2D grid, allowing O(1) consumption (`pop`) and direct remaining-count tracking (`len(pacgums)`).
+- `can_move` prevents entities (Pac-Man and ghosts) from crossing maze boundaries, thin wall edges, or solid blocks.
+- `find_nearest_open` places Pac-Man near the center (`player_spawn`) and the 4 ghosts/super-pacgums in the 4 corners (`ghost_spawns`), while regular pacgums are distributed across the remaining open paths.
 
 ---
 
@@ -181,9 +182,9 @@ This project is built in Python with Pygame using a modular structure and Pydant
 ### Technical Summary
 - **Config & Highscores:** `Parser` reads the config file, skips `#` comment lines, and uses `Config` (Pydantic) with safe default values on errors. `HigherScore` loads, sorts, and saves the Top 10 scores in JSON.
 - **Game Loop & UI:** `GameLoop` runs at 60 FPS, handles keyboard events, switches game states (`MENU`, `PLAY`, `PAUSE`, `HIGHSCORES`, `WIN`, `LOSS`), and renders screens and the `HUD` with `Printer`.
-- **Movement & Collisions:** `MovementController` moves entities (pacman or ghosts) smoothly on the grid and checks walls. `PlayerController` reads `Arrow` / `WASD` keys, eats pacgums and super-pacgums, and updates the score.
-- **Ghost AI & BFS:** `Bfs` finds short corridor paths. `GhostController` moves `blinky`, `pinky`, `inky`, and `clyde` with different targets, frightened mode (420 frames), and eaten respawn (360 frames).
-- **Rendering & Cheat Mode:** `Renderer` draws walls once with `set_at()` and draws items and sprites with `blit()`. `CheatController` supports `C`, `I`, and `N` keys for testing.
+- **Movement & Collisions:** `Mover` (`m2_entities.py`) handles smooth pixel-by-pixel corridor movement, center alignment, and wall checks. `Player` (`m2_entities.py`) inherits from `Mover`, processes `Arrow` / `WASD` keys, consumes pacgums and super-pacgums, and updates the score.
+- **Ghost AI & BFS:** `Maze.distance_map()` (`m1_maze.py`) computes BFS shortest-path distance maps (calculated once per frame for Pac-Man's position and shared across ghosts). `Ghost` (`m3_ghost.py`) inherits from `Mover` and drives `blinky`, `pinky`, `inky`, and `clyde` with distinct targets, frightened mode (`420` frames), and eaten respawn (`360` frames).
+- **Rendering & Gameplay Facade:** `Renderer` (`m4_renderer.py`) bakes static walls once per level with `set_at()` and draws remaining pacgums and sprites with `blit()`. `Gameplay` (`m5_gameplay.py`) coordinates levels, timers, collisions, and built-in cheat shortcuts (`C`, `I`, `N`).
 
 ## General Software Architecture
 
@@ -194,7 +195,7 @@ The code is organized into clear packages:
 * `d3_parsing_config_file`: Parses custom JSON config files and handles errors safely.
 * `d4_parsing_highscores`: Reads and saves the Top 10 high scores in a JSON file.
 
-* `d5_display`: UI rendering engine (`Printer`) for Main Menu, Highscores page, Instructions page, HUD, Pause, Win, Loss, and the gameplay screens.
+* `d5_display`: UI rendering engine (`Printer`) for Main Menu, Highscores page, Instructions page, HUD, Pause, Win, Loss, and the modular gameplay package `d3_gameplay` (`m1_maze`, `m2_entities`, `m3_ghost`, `m4_renderer`, `m5_gameplay`).
 * `d6_game_loop`: Handles keyboard events and game state transitions.
 
 ---
@@ -203,23 +204,23 @@ The code is organized into clear packages:
 
 ### Controls
 - **Move Pac-Man:** `Arrow Keys` (`Up`, `Down`, `Left`, `Right`) or `W`, `A`, `S`, `D`.
-- **Cheat Mode (Evaluation):**
+- **Cheat Mode (Evaluation):** Handled in `Gameplay.handle_event`:
   - `C`: Toggle Cheat Mode on/off.
   - `I`: Toggle Invincibility Mode (when Cheat Mode is active).
   - `N`: Skip immediately to the next level (when Cheat Mode is active).
 
 ### Ghost AI Behavior
-All four ghosts navigate using **BFS shortest-path distance maps** without reversing direction at intersections, while slightly penalizing tiles occupied by other active ghosts to prevent stacking:
+All four ghosts navigate using **BFS shortest-path distance maps** (`Maze.distance_map`) without reversing direction at intersections (except when entering frightened/fleeing mode), while adding a small cost penalty (`+3`) for tiles occupied by other active ghosts to prevent stacking. To keep frame updates lightweight, Pac-Man's distance map is computed once per frame only when at least one active ghost is near a tile center:
 - **Blinky (Red):** Targets Pac-Man's exact current tile directly.
-- **Pinky (Pink):** Targets 4 tiles ahead of Pac-Man's movement direction to block corridors.
-- **Inky (Cyan):** Calculates a flanking target opposite to Blinky relative to 2 tiles ahead of Pac-Man (target of Inky = pos_player * 2 - red_pos).
+- **Pinky (Pink):** Targets 4 tiles ahead of Pac-Man's movement direction to ambush corridors.
+- **Inky (Cyan):** Computes an anchor tile 2 steps ahead of Pac-Man and doubles the vector from Blinky to that anchor (`target = 2 * ahead_pos - blinky_pos`).
 - **Clyde (Orange):** Chases Pac-Man directly, but switches to fleeing when within 8 corridor cells (`BFS distance <= 8`).
-- **Frightened & Eaten States:** Eating a super-pacgum turns ghosts edible (blue, flashing white before expiring) for 7 seconds (`420` frames at 60 FPS). When eaten, ghost eyes return to their home corner and freeze for 6 seconds (`360` frames) before respawning.
+- **Frightened & Eaten States:** Eating a super-pacgum slows ghosts to half speed and turns them edible (blue, flashing white during the final 2 seconds) for 7 seconds (`420` frames at 60 FPS). When eaten, ghost eyes return to their home corner and wait 6 seconds (`360` frames) before respawning.
 
 ### Graphics Rendering (MLX-Equivalent Primitives)
-To respect the project's graphical constraints, `Renderer` uses only Pygame operations that mirror the **MiniLibX (`mlx`)** library:
-- **Pixel-by-Pixel Wall Baking:** Static background and maze walls are drawn once per level using `Surface.set_at()` (equivalent to `mlx_pixel_put`).
-- **Sprite Blitting:** Collectibles, Pac-Man animation frames, and ghost sprites are drawn onto the screen using `Surface.blit()` (equivalent to `mlx_put_image_to_window`).
+To respect the project's graphical constraints, `Renderer` (`m4_renderer.py`) uses only Pygame operations that mirror the **MiniLibX (`mlx`)** library:
+- **Pixel-by-Pixel Wall Baking:** Static background and maze walls are drawn once per level onto an off-screen surface using `Surface.set_at()` (equivalent to `mlx_pixel_put`).
+- **Sprite Blitting:** Only active collectibles from `maze.pacgums`, Pac-Man animation frames, and ghost sprites are drawn each frame using `Surface.blit()` (equivalent to `mlx_put_image_to_window`).
 
 ---
 
